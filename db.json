@@ -1,0 +1,16 @@
+{
+  "units": [
+    { "id": 1, "type": "length", "label": "Meter", "symbol": "m" },
+    { "id": 2, "type": "length", "label": "Kilometer", "symbol": "km" },
+    { "id": 3, "type": "length", "label": "Centimeter", "symbol": "cm" },
+    { "id": 4, "type": "mass", "label": "Gram", "symbol": "g" },
+    { "id": 5, "type": "mass", "label": "Kilogram", "symbol": "kg" }
+  ],
+  "conversions": [
+    { "id": 1, "from": "m", "to": "km", "factor": 0.001, "formula": "value * 0.001" },
+    { "id": 2, "from": "km", "to": "m", "factor": 1000, "formula": "value * 1000" },
+    { "id": 3, "from": "m", "to": "cm", "factor": 100, "formula": "value * 100" },
+    { "id": 4, "from": "kg", "to": "g", "factor": 1000, "formula": "value * 1000" }
+  ],
+  "history": []
+}
