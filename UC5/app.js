@@ -37,11 +37,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // load history (placeholder)
     await loadHistory();
+    await saveHistory({
+  type: "Length",
+  action: "Conversion",
+  expression: "1 m → km",
+  result: "0.001",
+  timestamp: new Date().toISOString()
+});
 
   } catch (err) {
     console.error("Init error:", err);
     alert("Server unavailable");
   }
+  
 });
 
 
