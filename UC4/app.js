@@ -11,12 +11,18 @@ const state = {
   operator: "+"
 };
 
+
 // main entry point
 document.addEventListener("DOMContentLoaded", async () => {
   try {
+    // attach events (empty for now)
     attachEventListeners();
 
-    // load default units
+    // ✅ UC3 TEST: fetch units and log
+    const units = await getUnits("Length");
+    console.log("Units:", units);
+
+    // load default units (placeholder for now)
     await loadUnits("Length");
 
     // set default UI state
@@ -29,7 +35,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // hide operators initially
     toggleOperators(false);
 
-    // load history
+    // load history (placeholder)
     await loadHistory();
 
   } catch (err) {
@@ -42,20 +48,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 // --- helper functions (minimal for now) ---
 
 function attachEventListeners() {
-  // will be fully implemented in UC15+
+  // will be implemented later (UC15+)
 }
 
 async function loadUnits(type) {
-  // temporary placeholder
   console.log("Load units for:", type);
 }
 
 async function loadHistory() {
-  // temporary placeholder
   console.log("Load history");
 }
 
 function toggleOperators(show) {
   const el = document.querySelector("#operator-selector");
-  if (el) el.style.display = show ? "flex" : "none";
+  if (el) {
+    el.style.display = show ? "flex" : "none";
+  }
 }

@@ -2,7 +2,9 @@
 
 const BASE_URL = "http://localhost:3000";
 
-export async function getUnits(type) {
+
+// UC3 - Fetch Units by Type
+async function getUnits(type) {
   try {
     const res = await fetch(`${BASE_URL}/units?type=${type}`);
 
