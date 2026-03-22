@@ -72,6 +72,24 @@ function attachEventListeners() {
       state.toUnit = "";
     });
   });
+  const actionSelector = document.querySelector("#action-selector");
+
+document.querySelectorAll(".action-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    // 1. update state
+    state.action = btn.dataset.action;
+
+    // 2. set active UI
+    setActive(actionSelector, btn, ".action-btn");
+
+    // 3. toggle operators (only for Arithmetic)
+    toggleOperators(state.action === "Arithmetic");
+
+    // 4. reset result
+    showResult(0, "");
+  });
+});
 }
 
 
