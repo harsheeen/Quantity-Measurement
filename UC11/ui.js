@@ -25,3 +25,16 @@ function populateDropdown(selectEl, units) {
     selectEl.appendChild(opt);
   });
 }
+
+function setActive(parentEl, clickedEl, childSelector) {
+  // safety check
+  if (!parentEl) return;
+
+  // remove active from all children
+  parentEl.querySelectorAll(childSelector).forEach(el => {
+    el.classList.remove("active");
+  });
+
+  // add active to clicked
+  clickedEl.classList.add("active");
+}
