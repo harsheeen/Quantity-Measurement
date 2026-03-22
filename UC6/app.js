@@ -36,14 +36,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     toggleOperators(false);
 
     // load history (placeholder)
-    await loadHistory();
-    await saveHistory({
-  type: "Length",
-  action: "Conversion",
-  expression: "1 m → km",
-  result: "0.001",
-  timestamp: new Date().toISOString()
-});
+    async function loadHistory() {
+  const records = await getHistory();
+  console.log("History:", records);
+}
+    
 
   } catch (err) {
     console.error("Init error:", err);

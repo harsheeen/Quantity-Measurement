@@ -1,34 +1,131 @@
 {
   "units": [
-    { "id": 1, "type": "Length", "label": "Meter", "symbol": "m" },
-    { "id": 2, "type": "Length", "label": "Kilometer", "symbol": "km" },
-    { "id": 3, "type": "Length", "label": "Centimeter", "symbol": "cm" },
-
-    { "id": 4, "type": "Mass", "label": "Gram", "symbol": "g" },
-    { "id": 5, "type": "Mass", "label": "Kilogram", "symbol": "kg" },
-
-    { "id": 6, "type": "Temperature", "label": "Celsius", "symbol": "C" },
-    { "id": 7, "type": "Temperature", "label": "Fahrenheit", "symbol": "F" },
-
-    { "id": 8, "type": "Time", "label": "Second", "symbol": "s" },
-    { "id": 9, "type": "Time", "label": "Minute", "symbol": "min" }
+    {
+      "id": "1",
+      "type": "Length",
+      "label": "Meter",
+      "symbol": "m"
+    },
+    {
+      "id": "2",
+      "type": "Length",
+      "label": "Kilometer",
+      "symbol": "km"
+    },
+    {
+      "id": "3",
+      "type": "Length",
+      "label": "Centimeter",
+      "symbol": "cm"
+    },
+    {
+      "id": "4",
+      "type": "Mass",
+      "label": "Gram",
+      "symbol": "g"
+    },
+    {
+      "id": "5",
+      "type": "Mass",
+      "label": "Kilogram",
+      "symbol": "kg"
+    },
+    {
+      "id": "6",
+      "type": "Temperature",
+      "label": "Celsius",
+      "symbol": "C"
+    },
+    {
+      "id": "7",
+      "type": "Temperature",
+      "label": "Fahrenheit",
+      "symbol": "F"
+    },
+    {
+      "id": "8",
+      "type": "Time",
+      "label": "Second",
+      "symbol": "s"
+    },
+    {
+      "id": "9",
+      "type": "Time",
+      "label": "Minute",
+      "symbol": "min"
+    }
   ],
-
   "conversions": [
-    { "id": 1, "from": "m", "to": "km", "factor": 0.001, "formula": null },
-    { "id": 2, "from": "km", "to": "m", "factor": 1000, "formula": null },
-    { "id": 3, "from": "m", "to": "cm", "factor": 100, "formula": null },
-    { "id": 4, "from": "cm", "to": "m", "factor": 0.01, "formula": null },
-
-    { "id": 5, "from": "kg", "to": "g", "factor": 1000, "formula": null },
-    { "id": 6, "from": "g", "to": "kg", "factor": 0.001, "formula": null },
-
-    { "id": 7, "from": "C", "to": "F", "factor": null, "formula": "(x*9/5)+32" },
-    { "id": 8, "from": "F", "to": "C", "factor": null, "formula": "(x-32)*5/9" },
-
-    { "id": 9, "from": "s", "to": "min", "factor": 0.0166667, "formula": null },
-    { "id": 10, "from": "min", "to": "s", "factor": 60, "formula": null }
+    {
+      "id": "1",
+      "from": "m",
+      "to": "km",
+      "factor": 0.001,
+      "formula": null
+    },
+    {
+      "id": "2",
+      "from": "km",
+      "to": "m",
+      "factor": 1000,
+      "formula": null
+    },
+    {
+      "id": "3",
+      "from": "m",
+      "to": "cm",
+      "factor": 100,
+      "formula": null
+    },
+    {
+      "id": "4",
+      "from": "cm",
+      "to": "m",
+      "factor": 0.01,
+      "formula": null
+    },
+    {
+      "id": "5",
+      "from": "kg",
+      "to": "g",
+      "factor": 1000,
+      "formula": null
+    },
+    {
+      "id": "6",
+      "from": "g",
+      "to": "kg",
+      "factor": 0.001,
+      "formula": null
+    },
+    {
+      "id": "7",
+      "from": "C",
+      "to": "F",
+      "factor": null,
+      "formula": "(x*9/5)+32"
+    },
+    {
+      "id": "8",
+      "from": "F",
+      "to": "C",
+      "factor": null,
+      "formula": "(x-32)*5/9"
+    },
+    {
+      "id": "9",
+      "from": "s",
+      "to": "min",
+      "factor": 0.0166667,
+      "formula": null
+    },
+    {
+      "id": "10",
+      "from": "min",
+      "to": "s",
+      "factor": 60,
+      "formula": null
+    }
   ],
-
   "history": []
 }

@@ -71,6 +71,26 @@ async function saveHistory(record) {
 
   } catch (err) {
     console.error("saveHistory error:", err);
-    // DO NOT throw
+    // do NOT throw (non-critical)
+  }
+}
+
+
+// UC6 - Load History
+async function getHistory() {
+  try {
+    const res = await fetch(
+      `${BASE_URL}/history?_sort=timestamp&_order=desc`
+    );
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    return await res.json();
+
+  } catch (err) {
+    console.error("getHistory error:", err);
+    return [];
   }
 }
