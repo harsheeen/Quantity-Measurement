@@ -38,3 +38,29 @@ function setActive(parentEl, clickedEl, childSelector) {
   // add active to clicked
   clickedEl.classList.add("active");
 }
+
+function showResult(value, unitSymbol) {
+  const valueEl = document.querySelector("#result-value");
+  const unitEl = document.querySelector("#result-unit");
+
+  // safety check
+  if (!valueEl || !unitEl) return;
+
+  // handle null
+  if (value === null || value === undefined) {
+    valueEl.textContent = "—";
+    unitEl.textContent = "";
+    return;
+  }
+
+  // update UI
+  valueEl.textContent = value;
+  unitEl.textContent = unitSymbol;
+
+  // highlight animation
+  valueEl.classList.add("highlight");
+
+  setTimeout(() => {
+    valueEl.classList.remove("highlight");
+  }, 1500);
+}
