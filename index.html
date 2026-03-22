@@ -1,246 +1,63 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quantity Measurement App</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantity Measurement App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<script>
-function showConversion() {
-  document.getElementById("conversionSection").style.display = "flex";
-  document.getElementById("arithmeticSection").style.display = "none";
-}
-</script>
-<script>
-let currentType = "temperature";
 
-const conversionRates = {
-  length: {
-    meter: 1,
-    kilometer: 1000,
-    centimeter: 0.01
-  },
-  weight: {
-    kilogram: 1,
-    gram: 0.001,
-    pound: 0.453592
-  },
-  volume: {
-    liter: 1,
-    milliliter: 0.001
-  }
-};
+<body>
 
-function setType(type) {
-  currentType = type;
+  <h1>Quantity Measurement App</h1>
 
-  // show conversion, hide arithmetic
-  document.getElementById("conversionSection").style.display = "flex";
-  document.getElementById("arithmeticSection").style.display = "none";
-
-  const from = document.getElementById("fromUnit");
-  const to = document.getElementById("toUnit");
-
-  from.innerHTML = "";
-  to.innerHTML = "";
-
-  let units = [];
-
-  if (type === "temperature") {
-    units = ["celsius", "fahrenheit", "kelvin"];
-  } 
-  else if (type === "length") {
-    units = ["meter", "kilometer", "centimeter"];
-  } 
-  else if (type === "weight") {
-    units = ["kilogram", "gram", "pound"];
-  } 
-  else if (type === "volume") {
-    units = ["liter", "milliliter"];
-  }
-
-  units.forEach(unit => {
-    from.innerHTML += `<option value="${unit}">${unit}</option>`;
-    to.innerHTML += `<option value="${unit}">${unit}</option>`;
-  });
-
-  const unitA = document.getElementById("unitA");
-  const unitB = document.getElementById("unitB");
-
-  if (unitA && unitB) {
-    unitA.innerHTML = "";
-    unitB.innerHTML = "";
-
-    units.forEach(unit => {
-      unitA.innerHTML += `<option value="${unit}">${unit}</option>`;
-      unitB.innerHTML += `<option value="${unit}">${unit}</option>`;
-    });
-  }
-
-  convert();
-}
-
-function convert() {
-  const value = parseFloat(document.getElementById("inputFrom").value);
-  const fromUnit = document.getElementById("fromUnit").value;
-  const toUnit = document.getElementById("toUnit").value;
-
-  if (isNaN(value)) {
-    document.getElementById("inputTo").value = "";
-    return;
-  }
-
-  if (currentType !== "temperature") {
-    const base = value * conversionRates[currentType][fromUnit];
-    const result = base / conversionRates[currentType][toUnit];
-    document.getElementById("inputTo").value = result.toFixed(2);
-    return;
-  }
-
-  let celsius;
-
-  if (fromUnit === "celsius") celsius = value;
-  if (fromUnit === "fahrenheit") celsius = (value - 32) * 5/9;
-  if (fromUnit === "kelvin") celsius = value - 273.15;
-
-  let result;
-
-  if (toUnit === "celsius") result = celsius;
-  if (toUnit === "fahrenheit") result = celsius * 9/5 + 32;
-  if (toUnit === "kelvin") result = celsius + 273.15;
-
-  document.getElementById("inputTo").value = result.toFixed(2);
-}
-
-function showArithmetic() {
-  document.getElementById("arithmeticSection").style.display = "block";
-  document.getElementById("conversionSection").style.display = "none";
-}
-
-function calculate() {
-  const valA = parseFloat(document.getElementById("inputA").value);
-  const valB = parseFloat(document.getElementById("inputB").value);
-  const unitA = document.getElementById("unitA").value;
-  const unitB = document.getElementById("unitB").value;
-
-  if (isNaN(valA) || isNaN(valB)) {
-    document.getElementById("result").value = "";
-    return;
-  }
-
-  let baseA, baseB;
-
-  if (currentType !== "temperature") {
-    baseA = valA * conversionRates[currentType][unitA];
-    baseB = valB * conversionRates[currentType][unitB];
-
-    const sum = baseA + baseB;
-    document.getElementById("result").value = sum.toFixed(2);
-    return;
-  }
-
-  function toCelsius(val, unit) {
-    if (unit === "celsius") return val;
-    if (unit === "fahrenheit") return (val - 32) * 5/9;
-    if (unit === "kelvin") return val - 273.15;
-  }
-
-  baseA = toCelsius(valA, unitA);
-  baseB = toCelsius(valB, unitB);
-
-  const sum = baseA + baseB;
-  document.getElementById("result").value = sum.toFixed(2) + " °C";
-}
-</script>
-
-<body onload="setType('temperature')">
-
-<header>
-    <h1> Quantity Measurement App </h1>
-</header>
-
-<div class="type">
-    <p> Choose Type</p>
-</div>
-
-<div class="card-container">
-    <div class="card" onclick="setType('length')"><h3>Length</h3></div>
-    <div class="card" onclick="setType('weight')"><h3>Weight</h3></div>
-    <div class="card" onclick="setType('temperature')"><h3>Temperature</h3></div>
-    <div class="card" onclick="setType('volume')"><h3>Volume</h3></div>
-</div>
-
-<div class="type">
-    <p> Choose Action</p>
-</div>
-
-<div class="type-container">
-  <div class="type-card" onclick="showConversion()">
-    <p> Conversion</p>
-</div>
-
-
-<div class="type-card" onclick="showArithmetic()">
-    <p> Arithmetic</p>
-</div>
-
-
-</div>
-
-<div class="temp" id="conversionSection">
-
-<div class="converter-input">
-  <label>FROM</label>
-  <input type="number" id="inputFrom" value="0" oninput="convert()" />
-  <select id="fromUnit" onchange="convert()"></select>
-</div>
-
-<div class="converter-output">
-  <label>TO</label>
-  <input type="number" id="inputTo" value="0" readonly />
-  <select id="toUnit" onchange="convert()"></select>
-</div>
-
-</div>
-
-<div class="arithmetic-section" id="arithmeticSection" style="display:none;">
-
-  <div class="arith-row">
-    
-    <!-- VALUE A -->
-    <div class="arith-box">
-      <input type="number" id="inputA" placeholder="0" oninput="calculate()">
-      <select id="unitA" onchange="calculate()"></select>
-    </div>
-
-    <!-- OPERATOR -->
-    <div class="arith-operator">
-      <select id="operator" onchange="calculate()">
-        <option value="+">+</option>
-      </select>
-    </div>
-
-    <!-- VALUE B -->
-    <div class="arith-box">
-      <input type="number" id="inputB" placeholder="0" oninput="calculate()">
-      <select id="unitB" onchange="calculate()"></select>
-    </div>
-
+  <!-- ================= TYPE SELECTOR ================= -->
+  <div id="type-selector">
+    <button class="type-card" data-type="Length">Length</button>
+    <button class="type-card" data-type="Mass">Mass</button>
+    <button class="type-card" data-type="Temperature">Temperature</button>
+    <button class="type-card" data-type="Time">Time</button>
   </div>
 
-  <!-- RESULT -->
-  <div class="arith-result">
-    <input type="text" id="result" readonly placeholder="Result">
+  <!-- ================= ACTION SELECTOR ================= -->
+  <div id="action-selector">
+    <button class="action-btn" data-action="Conversion">Conversion</button>
+    <button class="action-btn" data-action="Comparison">Comparison</button>
+    <button class="action-btn" data-action="Arithmetic">Arithmetic</button>
   </div>
 
-</div>
+  <!-- ================= INPUT SECTION ================= -->
+  <div>
+    <input id="from-input" type="number" placeholder="Enter value">
+    <select id="from-unit"></select>
+
+    <input id="to-input" type="number" placeholder="Enter value">
+    <select id="to-unit"></select>
+  </div>
+
+  <!-- ================= OPERATOR SECTION ================= -->
+  <div id="operator-selector" style="display:none;">
+    <button onclick="state.operator='+'">+</button>
+    <button onclick="state.operator='-'">-</button>
+    <button onclick="state.operator='*'">*</button>
+    <button onclick="state.operator='/'">/</button>
+  </div>
+
+  <!-- ================= RESULT ================= -->
+  <div>
+    <h2 id="result-value">—</h2>
+    <span id="result-unit"></span>
+  </div>
+
+  <!-- ================= HISTORY ================= -->
+  <ul id="history-list"></ul>
+
+
+  <!-- ================= SCRIPTS (ORDER MATTERS) ================= -->
+  <script src="UC2/conversion.js"></script>
   <script src="UC2/api.js"></script>
   <script src="UC2/ui.js"></script>
   <script src="UC2/app.js"></script>
-  <script src="UC2/conversion.js"></script>
+
 </body>
 </html>
