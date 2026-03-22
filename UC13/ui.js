@@ -64,3 +64,15 @@ function showResult(value, unitSymbol) {
     valueEl.classList.remove("highlight");
   }, 1500);
 }
+
+function toggleOperators(show) {
+  const el = document.querySelector("#operator-selector");
+
+  // safety check
+  if (!el) {
+    console.warn("Operator selector not found");
+    return;
+  }
+
+  el.style.display = show ? "flex" : "none";
+}
