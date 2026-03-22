@@ -76,3 +76,28 @@ function toggleOperators(show) {
 
   el.style.display = show ? "flex" : "none";
 }
+
+function renderHistory(records) {
+  const list = document.querySelector("#history-list");
+
+  // safety check
+  if (!list) return;
+
+  // clear existing
+  list.innerHTML = "";
+
+  // empty case
+  if (!records || !records.length) {
+    list.innerHTML = "<li>No history yet.</li>";
+    return;
+  }
+
+  // build list
+  records.forEach(r => {
+    const li = document.createElement("li");
+
+    li.textContent = `${r.expression} = ${r.result} (${new Date(r.timestamp).toLocaleString()})`;
+
+    list.appendChild(li);
+  });
+}
