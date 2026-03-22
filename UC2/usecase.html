@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unit Converter</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .active { background-color: #007bff; color: white; }
+    .type-card, .action-button { padding: 10px; margin: 5px; border: 1px solid #ccc; cursor: pointer; display: inline-block; }
+    #operatorRow { margin-top: 10px; display: none; }
+    #errorBanner { display: none; color: white; background: red; padding: 10px; margin-bottom: 10px; }
+    #history { margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>Unit Converter</h2>
+
+  <!-- Error Banner -->
+  <div id="errorBanner"></div>
+
+  <!-- Type Selection -->
+  <div>
+    <div class="type-card">Length</div>
+    <div class="type-card">Mass</div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div>
+    <button class="action-button">Conversion</button>
+    <button class="action-button">Calculation</button>
+  </div>
+
+  <!-- Input Section -->
+  <div>
+    <input type="number" id="fromValue" placeholder="Enter value" />
+    <select id="fromUnit"></select>
+    <span>→</span>
+    <select id="toUnit"></select>
+    <input type="number" id="toValue" placeholder="Result" readonly />
+  </div>
+
+  <!-- Operator Row (shown only for Calculation) -->
+  <div id="operatorRow">
+    <button>+</button>
+    <button>-</button>
+    <button>*</button>
+    <button>/</button>
+  </div>
+
+  <!-- History -->
+  <div id="history">
+    <h3>History</h3>
+  </div>
+
+  <!-- Main JS -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
